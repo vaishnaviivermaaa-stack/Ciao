@@ -255,6 +255,35 @@ addEventListener("scroll",()=>{let cur="";document.querySelectorAll("main>sectio
   });
   document.getElementById("contact").before(sec);
 })();
+/* ===== MY PHOTOS ===== */
+(function(){
+  const PHOTOS={
+    "0da97c00":"Ciao Logo.jpg",
+    "30005947":"Store Front.jpg",
+    "e18eff48":"Pizza.jpg",
+    "c1d4f370":"Chef's Special.jpg",
+    "4dfaca9a":"Burger.jpg",
+    "404fa987":"Momos.jpg",
+    "21f3cba9":"Pasta.jpg",
+    "0149225d":"Dessert.jpg",
+    "b2b4f0f0":"Garlic Bread.jpg",
+    "85fa53a3":"Wrap.jpg",
+    "cbbfef70":"Shakes.jpg",
+    "ce8fed13":"Coolers.jpg",
+    "0f96ff1c":"Salad.jpg",
+    "4f2b3ecd":"Sandwiches.jpg"
+  };
+  Object.entries(PHOTOS).forEach(([id,file])=>{
+    const test=new Image();
+    test.onload=()=>{
+      MENU.forEach(m=>{if(m.img.includes(id))m.img=file;});
+      tiles();
+      document.querySelectorAll(`img[src*="${id}"]`).forEach(i=>i.src=file);
+      if(id==="30005947")document.documentElement.style.setProperty("--store",`url("${test.src}")`);
+    };
+    test.src=file;
+  });
+})();
 /* ===== DEVELOPER CREDIT ===== */
 (function(){
   const f=document.querySelector("footer");
